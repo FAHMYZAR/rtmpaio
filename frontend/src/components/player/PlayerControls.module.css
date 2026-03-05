@@ -1,0 +1,33 @@
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.controls .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+@media (max-width: 576px) {
+  .controls {
+    padding: 0.5rem;
+  }
+
+  .controls .btn {
+    width: 36px;
+    height: 36px;
+  }
+}

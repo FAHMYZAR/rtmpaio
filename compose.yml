@@ -1,0 +1,98 @@
+# Ultra-Low-Latency RTMP to WebRTC Streaming System
+# Using SRS (Simple Realtime Server) + React Frontend + MongoDB Backend
+
+services:
+  # SRS Media Server
+  srs:
+    image: ossrs/srs:5
+    container_name: rtmpaio-srs
+    restart: unless-stopped
+    network_mode: host
+    
+    volumes:
+      - ./config/srs.conf:/usr/local/srs/conf/srs.conf:ro
+      - ./logs:/usr/local/srs/objs/logs
+    
+    command: ./objs/srs -c conf/srs.conf
+    
+    healthcheck:
+      disable: true
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    environment:
+      - TZ=UTC
+
+  # Backend API (Express + MongoDB)
+  backend:
+    image: node:20-alpine
+    container_name: rtmpaio-backend
+    restart: unless-stopped
+    working_dir: /app
+    network_mode: host
+    
+    volumes:
+      - ./backend:/app
+      - backend_node_modules:/app/node_modules
+    
+    command: sh -c "npm install && npm run start"
+    
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - MONGO_URI=mongodb://fahmyzzx:pami123%23@localhost:27017/
+
+  # React Frontend (Development)
+  frontend:
+    image: node:20-alpine
+    container_name: rtmpaio-frontend
+    restart: unless-stopped
+    working_dir: /app
+    network_mode: host
+    
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    
+    environment:
+      - NODE_ENV=development
+    
+    depends_on:
+      - backend
+    
+    profiles:
+      - dev
+
+  # Production Frontend (Nginx)
+  frontend-prod:
+    image: nginx:alpine
+    container_name: rtmpaio-frontend-prod
+    restart: unless-stopped
+    
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    
+    ports:
+      - "3000:80"
+    
+    depends_on:
+      - srs
+      - backend
+    
+    profiles:
+      - prod
+
+volumes:
+  frontend_node_modules:
+  backend_node_modules:
+
+# Usage:
+# Development: docker compose --profile dev up
+# Production:  cd frontend && npm run build && docker compose --profile prod up

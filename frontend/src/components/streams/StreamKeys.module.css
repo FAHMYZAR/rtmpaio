@@ -1,0 +1,101 @@
+.keysList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.keyItem {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.keyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.keyInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.keyName {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.badge {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.keyActions {
+  display: flex;
+  gap: 4px;
+}
+
+.actionBtn {
+  padding: 4px 8px;
+  color: var(--text-secondary);
+}
+
+.actionBtn:hover {
+  color: var(--accent-primary);
+}
+
+.keyDesc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.keyUrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.keyUrl code {
+  flex: 1;
+  font-size: 0.75rem;
+  color: var(--accent-primary);
+  word-break: break-all;
+}
+
+.copyBtn {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+}
+
+/* Modal Styles */
+.modal :global(.modal-content) {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.modalHeader {
+  background-color: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modalHeader :global(.btn-close) {
+  filter: invert(1);
+}
+
+.modalBody {
+  background-color: var(--bg-card);
+}
+
+.modalFooter {
+  background-color: var(--bg-tertiary);
+  border-top: 1px solid var(--border-color);
+}

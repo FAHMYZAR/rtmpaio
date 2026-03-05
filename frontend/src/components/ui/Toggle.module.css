@@ -1,0 +1,39 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.toggle:last-child {
+  border-bottom: none;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+.description {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.switch .form-check-input {
+  width: 48px;
+  height: 26px;
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color);
+}
+
+.switch .form-check-input:checked {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}

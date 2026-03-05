@@ -1,0 +1,68 @@
+.statCard {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.statCard:hover {
+  border-color: var(--accent-primary);
+}
+
+.iconWrapper {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  background: rgba(0, 212, 255, 0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  font-size: 1rem;
+}
+
+.value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.label {
+  font-size: 0.625rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Variants */
+.success .iconWrapper {
+  background: rgba(0, 255, 136, 0.1);
+  color: var(--accent-success);
+}
+
+.success .value {
+  color: var(--accent-success);
+}
+
+.warning .iconWrapper {
+  background: rgba(255, 149, 0, 0.1);
+  color: var(--accent-warning);
+}
+
+.warning .value {
+  color: var(--accent-warning);
+}
+
+.danger .iconWrapper {
+  background: rgba(255, 51, 102, 0.1);
+  color: var(--accent-danger);
+}
+
+.danger .value {
+  color: var(--accent-danger);
+}
